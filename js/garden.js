@@ -1,5 +1,5 @@
-// Ron's garden, drawn in world units (100 wide, 160 deep; see content.js).
-// This is a generic garden for now. To swap in her real one, redraw it here and move the
+// Ron and Phil's garden, drawn in world units (100 wide, 160 deep; see content.js).
+// This is a generic garden for now. To swap in their real one, redraw it here and move the
 // spots in content.js to match. Nothing in the rules depends on how it looks.
 //
 // drawBackground() paints everything that never covers a gnome. It is drawn once per resize.

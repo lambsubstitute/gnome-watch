@@ -1,6 +1,6 @@
 # Gnome Watch
 
-Ron's Christmas 2026 game: catch the garden gnomes sneaking in at night with a torch. See `DESIGN.md`. No build step and no libraries.
+Ron and Phil's Christmas 2026 game: catch the garden gnomes sneaking in at night with a torch. See `DESIGN.md`. No build step and no libraries.
 
 - **Play:** `python3 -m http.server 8818 -d gnome-watch` from the umbrella folder, then open http://localhost:8818
 - **Test:** `npm test` (rules, stone gnomes, saving, and every night played by quick, ordinary and slow test players; the diagnostics show how many gnomes each one lets turn to stone)
@@ -12,7 +12,7 @@ Ron's Christmas 2026 game: catch the garden gnomes sneaking in at night with a t
 |---|---|
 | `js/content.js` | Nights, gnome names, hiding spots, the ending message |
 | `js/sim.js` | Rules and saving (no page code, so Node can test it) |
-| `js/garden.js` | The garden artwork. Swap in Ron's real garden here |
+| `js/garden.js` | The garden artwork. Swap in Ron and Phil's real garden here |
 | `js/draw.js` | Gnomes, night, torch beam, hints |
 | `js/main.js` | Screens, touch, sound, vibration, pausing |
 | `manifest.webmanifest`, `icons/` | Home-screen app icon (`icons/icon.svg` is the source) |

@@ -1,19 +1,19 @@
-// Everything about Ron's garden and the gnomes that a family member might want to change.
+// Everything about Ron and Phil's garden and the gnomes that a family member might want to change.
 // The world is 100 units wide and 160 tall. y = 0 is the far end of the garden (the back fence),
-// y = 160 is the patio at the back door where Ron stands.
+// y = 160 is the patio at the back door where Ron and Phil stand.
 
 export const WORLD = { w: 100, h: 160 };
 
 export const TITLE = 'Gnome Watch';
-export const MADE_FOR = 'Made for Ron, Christmas 2026';
+export const MADE_FOR = 'Made for Ron and Phil, Christmas 2026';
 
 // Shown after Night 7. Jen and Beef: put your own words here.
 export const ENDING = {
-  heading: 'Merry Christmas, Ron!',
+  heading: 'Merry Christmas, Ron and Phil!',
   lines: [
     'Every last gnome is safely locked in the shed.',
     'Your garden is gnome-free, at least until next year.',
-    'Thank you for being wonderful. Have a lovely Christmas.',
+    'Thank you both for being wonderful. Have a lovely Christmas.',
   ],
   sign: 'Lots of love, Jen and Beef xx',
 };
@@ -38,7 +38,7 @@ export const MAX_STONES = 6;
 
 // Hiding spots. kind decides which gnomes go there: bed for most, shed for hiders (peeping out
 // from behind the shed), tree for climbers (perch is the branch), stone for the ones pretending
-// to be ornaments. When Ron's real garden goes in, move these to match js/garden.js.
+// to be ornaments. When Ron and Phil's real garden goes in, move these to match js/garden.js.
 export const SPOTS = [
   { id: 'bedL1', x: 13, y: 129, kind: 'bed' },
   { id: 'bedL2', x: 28, y: 133, kind: 'bed' },

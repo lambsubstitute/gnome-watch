@@ -93,7 +93,7 @@ function spawn(s, entryId) {
   s.events.push({ type: 'spawn', gnome: g });
 }
 
-// Gnomes sneak in where she isn't looking: one of the three entries furthest from the beam.
+// Gnomes sneak in where the player isn't looking: one of the three entries furthest from the beam.
 function pickEntry(s) {
   const opts = s.def.entries.filter(e => e !== s.lastEntry || s.def.entries.length === 1)
     .sort((a, b) => dist(ENTRIES[b], s.beam) - dist(ENTRIES[a], s.beam)).slice(0, 3);

@@ -253,9 +253,9 @@ function update(dt) {
   if (tipT > 0 && (tipT -= dt) <= 0) $('tip').hidden = true;
 
   if (mode === 'play' && night) {
-    // Night 1 starts with a demonstration: the torch follows the sweeping hand until she touches.
+    // Night 1 starts with a demonstration: the torch follows the sweeping hand until the player touches.
     if (tutorial && !tutorial.touched && !night.gnomes.some(g => g.lit)) S.setBeam(night, 50 + Math.sin(time * 1.6) * 22, 100);
-    // No turning to stone until she has had a go with the torch.
+    // No turning to stone until the player has had a go with the torch.
     if (tutorial && !tutorial.touched) for (const g of S.active(night)) g.dark = 0;
     acc += dt;
     while (acc >= S.DT) { S.step(night); acc -= S.DT; }
