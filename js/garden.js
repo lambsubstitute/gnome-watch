@@ -6,7 +6,6 @@
 // PROPS are things a gnome can walk behind; they are drawn each frame, sorted by their base y.
 // Colours are daytime colours: the night darkness goes on top, and the torch shows them.
 
-import { STONE_GNOME } from './content.js';
 
 const TAU = Math.PI * 2;
 const ell = (g, x, y, rx, ry, fill) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fillStyle = fill; g.fill(); };
@@ -145,13 +144,11 @@ function pot(x, y, flower) {
 }
 
 // Each prop has the y of its base, which decides whether a gnome is in front of it or behind.
-// stone: true for the real stone gnome, drawn by draw.js with the gnome artwork.
 export const PROPS = [
   { y: 52, draw: shed },
   { y: 68, draw: tree, tree: true },
   { y: 77.5, draw: birdTable },
   { y: 89, draw: stoneFrog },
-  { y: STONE_GNOME.y, stone: true },
   { y: 90.5, draw: stoneHedgehog },
   { y: 146, draw: pot(38, 146, '#ff4d6d') },
   { y: 146, draw: pot(62, 146, '#ffd23f') },

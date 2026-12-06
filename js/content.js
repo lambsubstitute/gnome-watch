@@ -18,14 +18,23 @@ export const ENDING = {
   sign: 'Lots of love, Jen and Beef xx',
 };
 
-// Where gnomes come in. dir is the way they step into the garden.
+// Where gnomes come in: the back fence (top), the hedges (sides) and round the house (bottom).
 export const ENTRIES = {
-  gate:   { x: 50, y: 27, label: 'the gate' },
-  fenceL: { x: 22, y: 26, label: 'the fence' },
-  fenceR: { x: 64, y: 26, label: 'the fence' },
-  hedgeL: { x: 6,  y: 92, label: 'the hedge' },
-  hedgeR: { x: 94, y: 84, label: 'the hedge' },
+  gate:   { x: 50, y: 27 },
+  fenceL: { x: 22, y: 26 },
+  fenceR: { x: 64, y: 26 },
+  hedgeL: { x: 1,  y: 92 },
+  hedgeR: { x: 99, y: 84 },
+  sideL:  { x: 1,  y: 124 },
+  sideR:  { x: 99, y: 120 },
+  houseL: { x: 16, y: 160 },
+  houseR: { x: 84, y: 160 },
 };
+const ALL = Object.keys(ENTRIES);
+
+// A gnome left too long turns to stone and stays in the garden, night after night.
+// This many stone gnomes and the gnomes have taken over: the night starts again with the garden cleared.
+export const MAX_STONES = 6;
 
 // Hiding spots. kind decides which gnomes go there: bed for most, shed for hiders (peeping out
 // from behind the shed), tree for climbers (perch is the branch), stone for the ones pretending
@@ -47,9 +56,6 @@ export const SPOTS = [
   { id: 'stone2', x: 51, y: 95, kind: 'stone' },
 ];
 
-// The real stone gnome ornament. It can't be caught.
-export const STONE_GNOME = { x: 38, y: 88 };
-
 // One name per gnome, in the order they turn up, night by night (3+4+5+6+8+10+12 = 48).
 export const NAMES = [
   'Norman', 'Gordon', 'Pip',
@@ -63,33 +69,34 @@ export const NAMES = [
 
 // kinds: normal, hider (behind the shed), pretender (stands still by the stone ornaments),
 // runner (fast), climber (up the tree), boss (Gnorman).
+// stone: seconds a gnome can be in the dark before it turns to stone. gap: seconds between gnomes.
 export const NIGHTS = [
   {
-    gnomes: ['normal', 'normal', 'normal'], entries: ['gate'], together: 1, speed: 3.2, beam: 26, gap: 9,
+    gnomes: ['normal', 'normal', 'normal'], entries: ['gate'], together: 1, speed: 4.5, beam: 25, gap: 6, stone: 20,
     intro: 'Gnomes are creeping into your garden! Shine your torch on a gnome and keep it there to catch it.',
   },
   {
-    gnomes: ['normal', 'hider', 'normal', 'hider'], entries: ['gate', 'fenceL', 'fenceR'], together: 2, speed: 3.6, beam: 25, gap: 9,
-    intro: 'Some gnomes hide behind the shed. Look for a hat poking out!',
+    gnomes: ['normal', 'hider', 'normal', 'hider'], entries: ALL, together: 2, speed: 5, beam: 24, gap: 5, stone: 11,
+    intro: 'Now they come from every side! Catch them quickly, or they turn to stone. Some hide behind the shed.',
   },
   {
-    gnomes: ['normal', 'pretender', 'normal', 'pretender', 'hider'], entries: ['gate', 'fenceL', 'fenceR'], together: 2, speed: 3.8, beam: 24, gap: 9,
-    intro: 'Sneaky! Some gnomes stand very still by the stone ornaments. The grey gnome is a real ornament. The coloured ones are not!',
+    gnomes: ['normal', 'pretender', 'normal', 'pretender', 'hider'], entries: ALL, together: 2, speed: 5.4, beam: 23, gap: 5, stone: 10,
+    intro: 'Sneaky! Some gnomes stand very still by the stone ornaments to fool you.',
   },
   {
-    gnomes: ['normal', 'normal', 'hider', 'normal', 'pretender', 'normal'], entries: ['hedgeL', 'hedgeR'], together: 3, pairs: true, speed: 4, beam: 23, gap: 10,
-    intro: 'Gnomes are coming through both hedges at once!',
+    gnomes: ['normal', 'normal', 'hider', 'normal', 'pretender', 'normal'], entries: ALL, together: 3, pairs: true, speed: 5.6, beam: 22, gap: 5, stone: 9,
+    intro: 'Gnomes are coming in two at a time!',
   },
   {
-    gnomes: ['normal', 'runner', 'normal', 'hider', 'normal', 'runner', 'pretender', 'normal'], entries: ['gate', 'fenceL', 'fenceR', 'hedgeL', 'hedgeR'], together: 3, speed: 4, beam: 22, gap: 7,
+    gnomes: ['normal', 'runner', 'normal', 'hider', 'normal', 'runner', 'pretender', 'normal'], entries: ALL, together: 3, speed: 5.8, beam: 21, gap: 4, stone: 8,
     intro: 'Watch out for the speedy ones in running shoes!',
   },
   {
-    gnomes: ['normal', 'climber', 'normal', 'hider', 'runner', 'normal', 'pretender', 'climber', 'normal', 'normal'], entries: ['gate', 'fenceL', 'fenceR', 'hedgeL', 'hedgeR'], together: 3, speed: 4.2, beam: 21, gap: 7,
+    gnomes: ['normal', 'climber', 'normal', 'hider', 'runner', 'normal', 'pretender', 'climber', 'normal', 'normal'], entries: ALL, together: 4, speed: 6, beam: 20, gap: 4, stone: 7.5,
     intro: 'One of them has climbed the apple tree! Shine your torch up into the branches.',
   },
   {
-    gnomes: ['boss', 'normal', 'runner', 'hider', 'normal', 'climber', 'pretender', 'normal', 'runner', 'hider', 'normal', 'normal'], entries: ['gate', 'fenceL', 'fenceR', 'hedgeL', 'hedgeR'], together: 4, speed: 4.2, beam: 21, gap: 6,
+    gnomes: ['boss', 'normal', 'runner', 'hider', 'normal', 'climber', 'pretender', 'normal', 'runner', 'hider', 'normal', 'normal'], entries: ALL, together: 4, speed: 6.3, beam: 20, gap: 3, stone: 8,
     intro: 'Gnorman, King of the Gnomes, has brought his whole gang! He is big, so hold the light on him a bit longer.',
   },
 ];
@@ -98,7 +105,7 @@ export const KINDS = {
   normal:    { speed: 1,   size: 1,   hold: 1,   spot: 'bed' },
   hider:     { speed: 1,   size: 1,   hold: 1,   spot: 'shed' },
   pretender: { speed: 0.9, size: 1,   hold: 1,   spot: 'stone' },
-  runner:    { speed: 2.6, size: 1,   hold: 1,   spot: 'bed' },
+  runner:    { speed: 2,   size: 1,   hold: 1,   spot: 'bed' },
   climber:   { speed: 1,   size: 1,   hold: 1,   spot: 'tree' },
   boss:      { speed: 0.8, size: 1.6, hold: 2.5, spot: 'bed' },
 };

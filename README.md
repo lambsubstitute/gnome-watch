@@ -3,9 +3,10 @@
 Ron's Christmas 2026 game: catch the garden gnomes sneaking in at night with a torch. See `DESIGN.md`. No build step and no libraries.
 
 - **Play:** `python3 -m http.server 8818 -d gnome-watch` from the umbrella folder, then open http://localhost:8818
-- **Test:** `npm test` (rules, hints, saving, and every night played by test players to check pacing)
-- **Controls:** move a finger (or the mouse) to shine the torch. Hold the beam on a gnome to catch it.
-- **Family settings:** hold the title for 2 seconds for easy mode (wider beam, slower gnomes).
+- **Test:** `npm test` (rules, stone gnomes, saving, and every night played by quick, ordinary and slow test players; the diagnostics show how many gnomes each one lets turn to stone)
+- **Controls:** move a finger (or the mouse) to shine the torch. Hold the beam on a gnome to catch it before it turns to stone.
+- **Family settings:** hold the title for 2 seconds for easy mode (wider beam, slower gnomes, longer before stone).
+- **Difficulty:** per night in `NIGHTS` in `js/content.js`: `speed`, `together`, `gap` and `stone` (seconds in the dark before turning to stone). `MAX_STONES` is the game-over count.
 
 | File | What's in it |
 |---|---|

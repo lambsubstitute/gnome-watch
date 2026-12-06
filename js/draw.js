@@ -1,7 +1,7 @@
 // Drawing: the garden, the gnomes, the night and the torch beam.
 import { WORLD } from './content.js';
 import { drawBackground, PROPS } from './garden.js';
-import { gnomeHeight, gnomeCentre, persp } from './sim.js';
+import { gnomeHeight, gnomeCentre, stoneLeft, WARN } from './sim.js';
 
 const TAU = Math.PI * 2;
 const NIGHT = 'rgba(6, 12, 44, 0.74)';
@@ -27,14 +27,14 @@ export const toScreen = (x, y) => ({ x: x * view.k + view.ox, y: y * view.k + vi
 
 // One gnome, standing with its feet at (x, y) and h tall. Also used for the jail pictures.
 export function drawGnome(g, x, y, h, o = {}) {
-  const { hat = '#e8352b', coat = '#2b6fd6', face = 1, t = 0, mode = 'walk', kind = 'normal', stone = false } = o;
+  const { hat = '#e8352b', coat = '#2b6fd6', face = 1, t = 0, mode = 'walk', kind = 'normal', stone = false, still = stone } = o;
   const grey = c => stone ? '#9a9890' : c;
   const u = h / 14;
   g.save();
   g.translate(x, y);
   let bob = 0, lean = 0, armsUp = mode === 'frozen';
   if (mode === 'walk') { bob = -Math.abs(Math.sin(t * 9)) * 0.8 * u; lean = 0.12 * face; }
-  if (mode === 'pose' && kind !== 'pretender' && !stone) lean = Math.sin(t * 3) * 0.12;
+  if (mode === 'pose' && kind !== 'pretender' && !still) lean = Math.sin(t * 3) * 0.12;
   if (mode === 'frozen') bob = -0.6 * u;
   g.translate(0, bob);
   g.rotate(lean);
@@ -92,7 +92,7 @@ function star(g, x, y, r, fill) {
   g.closePath(); g.fillStyle = fill; g.fill();
 }
 
-const gnomeMode = g => g.lit ? 'frozen' : g.state;
+const gnomeMode = g => g.state === 'stone' ? 'pose' : g.lit ? 'frozen' : g.state;
 // Gnomes up the tree (or climbing it) are drawn in front of it.
 const sortY = g => g.inTree || g.path[0]?.climb ? 69 : g.y;
 
@@ -109,11 +109,15 @@ export function render(c, s, fx) {
   for (const gn of s?.gnomes ?? []) if (gn.state !== 'caught') items.push({ y: sortY(gn), gn });
   items.sort((a, b) => a.y - b.y);
   for (const it of items) {
-    if (it.p?.stone) drawGnome(g, 38, 88, 18 * persp(88), { stone: true, mode: 'pose' });
-    else if (it.p) it.p.draw(g);
+    if (it.p) it.p.draw(g);
     else {
-      const gn = it.gn;
-      drawGnome(g, gn.x, gn.y, gnomeHeight(gn), { hat: gn.hat, coat: gn.coat, face: gn.face, t: time + gn.phase, mode: gnomeMode(gn), kind: gn.kind });
+      const gn = it.gn, o = { hat: gn.hat, coat: gn.coat, face: gn.face, t: time + gn.phase, mode: gnomeMode(gn), kind: gn.kind };
+      if (gn.state === 'stone') { drawGnome(g, gn.x, gn.y, gnomeHeight(gn), { ...o, stone: true }); continue; }
+      // In its last few seconds in the dark, a gnome shivers and fades to grey.
+      const left = gn.lit ? WARN : stoneLeft(s, gn), grey = Math.max(0, Math.min(1, 1 - left / WARN));
+      const x = gn.x + (grey ? Math.sin(time * 40) * 0.35 * grey : 0);
+      drawGnome(g, x, gn.y, gnomeHeight(gn), o);
+      if (grey) { g.save(); g.globalAlpha = grey * 0.85; drawGnome(g, x, gn.y, gnomeHeight(gn), { ...o, stone: true, still: false }); g.restore(); }
     }
   }
 
