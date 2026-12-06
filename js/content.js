@@ -56,15 +56,15 @@ export const SPOTS = [
   { id: 'stone2', x: 51, y: 95, kind: 'stone' },
 ];
 
-// One name per gnome, in the order they turn up, night by night (3+4+5+6+8+10+12 = 48).
+// One name per gnome, in the order they turn up, night by night (5+7+9+11+13+15+18 = 78).
 export const NAMES = [
-  'Norman', 'Gordon', 'Pip',
-  'Big Clive', 'Sir Pottington', 'Dennis', 'Little Trevor',
-  'Barry', 'Keith', 'Mavis', 'Old Percy', 'Doris',
-  'Brian', 'Wilf', 'Nigel', 'Sprout', 'Ethel', 'Cuthbert',
-  'Dave', 'Speedy Steve', 'Bernard', 'Pumpkin', 'Lionel', 'Frank', 'Zippy Zak', 'Hilda',
-  'Albert', 'Humphrey', 'Monty', 'Twiggy', 'Reg', 'Clem', 'Ivy', 'Wonky Bob', 'Stan', 'Pebble',
-  'Gnorman, King of the Gnomes', 'Ernie', 'Gertie', 'Archie', 'Basil', 'Colin', 'Daphne', 'Eric', 'Fergus', 'Mabel', 'Ted', 'Sidney',
+  'Norman', 'Gordon', 'Pip', 'Big Clive', 'Sir Pottington',
+  'Dennis', 'Little Trevor', 'Barry', 'Keith', 'Mavis', 'Old Percy', 'Doris',
+  'Brian', 'Wilf', 'Nigel', 'Sprout', 'Ethel', 'Cuthbert', 'Dave', 'Speedy Steve', 'Bernard',
+  'Pumpkin', 'Lionel', 'Frank', 'Zippy Zak', 'Hilda', 'Albert', 'Humphrey', 'Monty', 'Twiggy', 'Reg', 'Clem',
+  'Ivy', 'Wonky Bob', 'Stan', 'Pebble', 'Ernie', 'Gertie', 'Archie', 'Basil', 'Colin', 'Daphne', 'Eric', 'Fergus', 'Mabel',
+  'Ted', 'Sidney', 'Bert', 'Winnie', 'Rupert', 'Kevin', 'Agnes', 'Toby', 'Marjorie', 'Bob the Bold', 'Cyril', 'Peggy', 'Gnigel', 'Ronnie', 'Hector',
+  'Gnorman, King of the Gnomes', 'Bunty', 'Neville', 'Muriel', 'Tiny Tim', 'Graham', 'Edna', 'Wobbly Walter', 'Ruby', 'Duncan', 'Florence', 'Ozzie', 'Pickles', 'Desmond', 'Betty', 'Squeaky Sam', 'Maurice', 'Lottie',
 ];
 
 // kinds: normal, hider (behind the shed), pretender (stands still by the stone ornaments),
@@ -72,31 +72,31 @@ export const NAMES = [
 // stone: seconds a gnome can be in the dark before it turns to stone. gap: seconds between gnomes.
 export const NIGHTS = [
   {
-    gnomes: ['normal', 'normal', 'normal'], entries: ['gate'], together: 1, speed: 4.5, beam: 25, gap: 6, stone: 20,
+    gnomes: ['normal', 'normal', 'normal', 'normal', 'normal'], entries: ['gate'], together: 1, speed: 7, beam: 25, gap: 2.5, stone: 20,
     intro: 'Gnomes are creeping into your garden! Shine your torch on a gnome and keep it there to catch it.',
   },
   {
-    gnomes: ['normal', 'hider', 'normal', 'hider'], entries: ALL, together: 2, speed: 5, beam: 24, gap: 5, stone: 11,
+    gnomes: ['normal', 'hider', 'normal', 'normal', 'hider', 'normal', 'normal'], entries: ALL, together: 3, speed: 7.5, beam: 24, gap: 2, stone: 11,
     intro: 'Now they come from every side! Catch them quickly, or they turn to stone. Some hide behind the shed.',
   },
   {
-    gnomes: ['normal', 'pretender', 'normal', 'pretender', 'hider'], entries: ALL, together: 2, speed: 5.4, beam: 23, gap: 5, stone: 10,
+    gnomes: ['normal', 'pretender', 'normal', 'hider', 'normal', 'pretender', 'normal', 'normal', 'hider'], entries: ALL, together: 3, speed: 8, beam: 23, gap: 1.8, stone: 10,
     intro: 'Sneaky! Some gnomes stand very still by the stone ornaments to fool you.',
   },
   {
-    gnomes: ['normal', 'normal', 'hider', 'normal', 'pretender', 'normal'], entries: ALL, together: 3, pairs: true, speed: 5.6, beam: 22, gap: 5, stone: 9,
+    gnomes: ['normal', 'normal', 'hider', 'normal', 'pretender', 'normal', 'normal', 'hider', 'normal', 'pretender', 'normal'], entries: ALL, together: 4, pairs: true, speed: 8.5, beam: 22, gap: 1.6, stone: 9,
     intro: 'Gnomes are coming in two at a time!',
   },
   {
-    gnomes: ['normal', 'runner', 'normal', 'hider', 'normal', 'runner', 'pretender', 'normal'], entries: ALL, together: 3, speed: 5.8, beam: 21, gap: 4, stone: 8,
+    gnomes: ['normal', 'runner', 'normal', 'hider', 'normal', 'runner', 'pretender', 'normal', 'normal', 'runner', 'hider', 'normal', 'normal'], entries: ALL, together: 4, speed: 9, beam: 21, gap: 1.4, stone: 8.5,
     intro: 'Watch out for the speedy ones in running shoes!',
   },
   {
-    gnomes: ['normal', 'climber', 'normal', 'hider', 'runner', 'normal', 'pretender', 'climber', 'normal', 'normal'], entries: ALL, together: 4, speed: 6, beam: 20, gap: 4, stone: 7.5,
+    gnomes: ['normal', 'climber', 'normal', 'hider', 'runner', 'normal', 'pretender', 'climber', 'normal', 'runner', 'normal', 'hider', 'normal', 'pretender', 'normal'], entries: ALL, together: 5, speed: 9.5, beam: 20, gap: 1.2, stone: 8,
     intro: 'One of them has climbed the apple tree! Shine your torch up into the branches.',
   },
   {
-    gnomes: ['boss', 'normal', 'runner', 'hider', 'normal', 'climber', 'pretender', 'normal', 'runner', 'hider', 'normal', 'normal'], entries: ALL, together: 4, speed: 6.3, beam: 20, gap: 3, stone: 8,
+    gnomes: ['boss', 'normal', 'runner', 'hider', 'normal', 'climber', 'pretender', 'normal', 'runner', 'hider', 'normal', 'normal', 'runner', 'climber', 'normal', 'pretender', 'hider', 'normal'], entries: ALL, together: 6, speed: 10, beam: 20, gap: 1, stone: 8,
     intro: 'Gnorman, King of the Gnomes, has brought his whole gang! He is big, so hold the light on him a bit longer.',
   },
 ];

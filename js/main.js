@@ -228,7 +228,7 @@ function handleEvents() {
       if (tutorial && tutorial.stage === 0) { tutorial.stage = 1; tip('Keep the light on him!', 999); }
     } else if (e.type === 'hint') {
       SFX.giggle();
-      if (!tutorial) tip('Quick! Follow the yellow arrow', 2.5);
+      if (!tutorial && !night.arrowSaid) { night.arrowSaid = true; tip('Quick! Follow the yellow arrow', 2.5); }
     } else if (e.type === 'stone') {
       SFX.stone(); buzz([40, 60, 40]);
       const c = S.gnomeCentre(e.gnome);

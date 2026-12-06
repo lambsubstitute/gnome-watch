@@ -30,7 +30,7 @@ test('there is one unique name for every gnome', () => {
   const total = NIGHTS.reduce((n, d) => n + d.gnomes.length, 0);
   assert.equal(NAMES.length, total);
   assert.equal(new Set(NAMES).size, total);
-  assert.deepEqual(NIGHTS.map(d => d.gnomes.length), [3, 4, 5, 6, 8, 10, 12]);
+  assert.deepEqual(NIGHTS.map(d => d.gnomes.length), [5, 7, 9, 11, 13, 15, 18]);
 });
 
 test('a gnome in the beam does not move, and is caught after about a second', () => {
@@ -107,7 +107,7 @@ test('the beam stops the stone clock, and a warning comes first', () => {
   const seen = [];
   while (g.state !== 'stone' && g.state !== 'caught') { S.step(s); seen.push(...s.events.map(e => ({ ...e, left: S.stoneLeft(s, g) }))); s.events.length = 0; }
   const hint = seen.find(e => e.type === 'hint' && e.gnome === g);
-  assert.ok(hint && hint.left <= S.WARN && hint.left > S.WARN - 0.1, 'warned 5 seconds before');
+  assert.ok(hint && hint.left <= S.WARN && hint.left > S.WARN - 0.1, 'warned just before');
 });
 
 test(`${MAX_STONES} stone gnomes and the gnomes take over`, () => {
@@ -119,19 +119,19 @@ test(`${MAX_STONES} stone gnomes and the gnomes take over`, () => {
 });
 
 test('stone gnomes carry over to the next night, and take up their hiding spots', () => {
-  const night2 = ignore(1, 300).s;
-  assert.ok(night2.over && !night2.lost);
-  const kept = S.stoneList(night2);
-  assert.equal(kept.length, 4);
-  const s = S.createNight(2, { stones: kept, seed: 3 });
+  const night1 = ignore(0, 300).s;
+  assert.ok(night1.over && !night1.lost);
+  const kept = S.stoneList(night1);
+  assert.equal(kept.length, 5);
+  const s = S.createNight(1, { stones: kept, seed: 3 });
   S.setBeam(s, 0, 160);
-  assert.equal(S.stones(s).length, 4);
+  assert.equal(S.stones(s).length, 5);
   const stoneSpots = new Set(kept.map(t => t.spot).filter(Boolean));
   for (let i = 0; i < 60 * 60; i++) {
     S.step(s);
     for (const g of S.active(s)) if (g.state === 'pose') assert.ok(!stoneSpots.has(g.spot), `${g.name} shares ${g.spot} with a stone gnome`);
   }
-  assert.ok(s.lost, 'four carried over plus two more is six');
+  assert.ok(s.lost, 'five carried over plus one more is six');
 });
 
 test('saying once that a stone gnome is too late to catch', () => {

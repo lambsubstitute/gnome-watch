@@ -16,9 +16,10 @@ Ron, with a torch, at her back door. Catch every gnome over 7 nights, a week of 
 - Night 1: gnomes come in through the gate. From Night 2 they come from every side: the back fence, both hedges, and round both sides of the house at the bottom of the screen. They come in where the torch isn't. They only move in the dark. In the beam they freeze.
 - Holding the beam on a gnome for 1 second catches it (Gnorman, the boss, takes 2.5 seconds). A green ring shows the catch filling up. If the beam slips off, the ring drains slowly rather than resetting.
 - Gnomes that reach a hiding spot pose cheekily there. After a while they wander to another spot. They can be caught anywhere.
-- Turning to stone: each gnome has a few seconds in the dark (20 on Night 1, 11 on Night 2, down to 7.5 by Night 6 and 8 on Night 7; Gnorman gets half as long again). The clock stops while the beam is on it. In its last 5 seconds it shivers, fades to grey, giggles, a star twinkles over it and an arrow points from the beam to it. Then it turns to stone where it stands.
+- Turning to stone: each gnome has a few seconds in the dark (20 on Night 1, 11 on Night 2, down to 8 by Night 6; Gnorman gets half as long again). The clock stops while the beam is on it. In its last 3 seconds it shivers, fades to grey, giggles, a star twinkles over it and an arrow points from the beam to it. Then it turns to stone where it stands.
 - Stone gnomes stay in the garden from night to night and take up their hiding spots. The top of the screen shows "Stone gnomes: 2 of 6". At 6, the night is lost: "The gnomes have taken over!", the garden is cleared and she plays that night again. Starting Night 1 always clears the garden. The torch on a stone gnome gets "That one has turned to stone".
 - No turning to stone during the Night 1 demonstration, until she first touches the screen.
+- Pace: gnomes arrive every 1 to 2.5 seconds, up to 6 in the garden at once by Night 7, so there is always something to chase.
 - Stars at dawn: 3 for no new stone gnomes that night, 2 for one or two, otherwise 1.
 - A short buzz on each catch, where the phone allows it (Android; iPhone browsers can't).
 
@@ -26,13 +27,13 @@ Ron, with a torch, at her back door. Catch every gnome over 7 nights, a week of 
 
 | Night | Gnomes | New trick |
 |---|---|---|
-| 1 | 3 | They walk in one at a time through the gate. An animated hand shows how to move the torch. |
-| 2 | 4 | They come from every side, and turn to stone if left. Some hide behind the shed. |
-| 3 | 5 | They stand still beside the stone ornaments. |
-| 4 | 6 | They come in two at a time, from opposite sides. |
-| 5 | 8 | A fast runner in trainers. |
-| 6 | 10 | One climbs the apple tree. |
-| 7 | 12 | Gnorman, King of the Gnomes, and his gang. |
+| 1 | 5 | They walk in one at a time through the gate. An animated hand shows how to move the torch. |
+| 2 | 7 | They come from every side, and turn to stone if left. Some hide behind the shed. |
+| 3 | 9 | They stand still beside the stone ornaments. |
+| 4 | 11 | They come in two at a time, from opposite sides. |
+| 5 | 13 | A fast runner in trainers. |
+| 6 | 15 | One climbs the apple tree. |
+| 7 | 18 | Gnorman, King of the Gnomes, and his gang. |
 
 Every gnome has a silly name. Caught gnomes go to the Gnome Jail (the shed), a gallery on the title screen.
 

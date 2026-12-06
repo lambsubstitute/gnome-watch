@@ -2,7 +2,7 @@
 import { WORLD, ENTRIES, SPOTS, NAMES, NIGHTS, KINDS, HATS, COATS, MAX_STONES } from './content.js';
 
 export const DT = 1 / 60;
-export const WARN = 5;            // seconds before turning to stone that a gnome greys, giggles and gets an arrow
+export const WARN = 3;            // seconds before turning to stone that a gnome greys, giggles and gets an arrow
 const GNOME_H = 18;               // height of a gnome at the front of the garden
 const EASY = { speed: 0.6, beam: 8, stone: 1.5 };
 const KIND_OF = NIGHTS.flatMap(d => d.gnomes);
@@ -32,7 +32,7 @@ export function createNight(night, { seed = 1, easy = false, stones = [] } = {})
     night, def, easy, t: 0, rand: rng(seed + night * 7919),
     beam: { x: WORLD.w / 2, y: 95, r: def.beam + (easy ? EASY.beam : 0) },
     queue: def.gnomes.map((kind, i) => ({ kind, name: NAMES[first + i], n: first + i })),
-    gnomes: [], caught: [], stoned: [], spawnT: 1.5, lastEntry: null,
+    gnomes: [], caught: [], stoned: [], spawnT: 0.8, lastEntry: null,
     hint: 0, hintGnome: null, onStoneT: 0, tooLateSaid: false,
     events: [], over: false, lost: false,
   };
