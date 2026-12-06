@@ -1,6 +1,6 @@
 # Gnome Watch: design
 
-Ron and Phil's Christmas 2026 game. Ron is Jen's mum and is over 80. Garden gnomes keep sneaking into their garden at night. They stand at the back door with a torch and catch them. Agreed 5 Dec 2026, made harder with stone gnomes on 6 Dec 2026.
+Ron and Phil's Christmas 2026 game. Ron is Jen's mum and is over 80; Phil is Ron's husband. Garden gnomes keep sneaking into their garden at night. They stand at the back door with a torch and catch them. Agreed 5 Dec 2026, made harder with stone gnomes on 6 Dec 2026.
 
 ## Pillars
 - **One gesture.** Her finger moves the torch beam. Nothing else is needed to play: no small targets, no menus mid-game.
