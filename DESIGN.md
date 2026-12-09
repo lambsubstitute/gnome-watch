@@ -35,7 +35,7 @@ Ron and Phil, with a torch, at their back door. Catch every gnome over 7 nights,
 | 6 | 15 | One climbs the apple tree. |
 | 7 | 18 | Gnorman, King of the Gnomes, and his gang. |
 
-Every gnome has a silly name. Caught gnomes go to the Gnome Jail (the shed), a gallery on the title screen.
+Every gnome has a silly name. Caught gnomes go to the Gnome Jail (the shed), a gallery on the title screen. Each caught gnome gets an American-style police mug shot: a height chart in inches behind it, holding a "GNOME WATCH POLICE" board with its name, booking number and the night it was caught. Gnomes not caught yet are dark shapes holding "AT LARGE".
 
 ## Flow
 - Title: one huge "Play Night X" button, a row of moon icons to replay earlier nights, and the Gnome Jail.

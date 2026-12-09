@@ -212,3 +212,59 @@ function hand(g, at, time) {
   g.fillText('👆', p.x, p.y);
   g.restore();
 }
+
+// ---------- Gnome Jail mug shots ----------
+// A police mug shot, drawn in a 160 x 200 box: height chart behind, the gnome holding a board
+// with its name on. Gnomes not caught yet are a dark shape holding "AT LARGE".
+export function drawMugshot(g, { name, n, night, look, caught }) {
+  const W = 160, H = 200;
+  g.fillStyle = caught ? '#cdd5dc' : '#59616b'; g.fillRect(0, 0, W, H);
+  // Height chart, in inches: gnomes are not tall.
+  g.strokeStyle = caught ? '#7d8790' : '#454c55'; g.fillStyle = g.strokeStyle;
+  g.font = '700 10px system-ui, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  for (let i = 0, y = H - 20; y > 0; i++, y -= 18) {
+    g.lineWidth = i % 2 ? 1 : 2;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(i % 2 ? 10 : W, y); g.stroke();
+    if (i % 2 === 0) { g.fillText(`${i + 6}"`, 3, y - 7); g.textAlign = 'right'; g.fillText(`${i + 6}"`, W - 3, y - 7); g.textAlign = 'left'; }
+  }
+
+  // The gnome, with its face and beard above the board.
+  const u = 10.4, feet = 161;
+  if (caught) drawGnome(g, W / 2, feet, u * 14, { ...look, mode: 'pose', still: true });
+  else {
+    g.save(); g.globalAlpha = 0.85;
+    drawGnome(g, W / 2, feet, u * 14, { stone: true, mode: 'pose' });
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#23272d'; g.fillRect(0, 0, W, H);
+    g.restore();
+  }
+
+  // The board, held up with both hands.
+  const bx = 8, by = 122, bw = W - 16, bh = 74;
+  g.fillStyle = '#16181c'; g.fillRect(bx, by, bw, bh);
+  g.strokeStyle = '#f1f1ea'; g.lineWidth = 1.5; g.strokeRect(bx + 3, by + 3, bw - 6, bh - 6);
+  g.fillStyle = '#f1f1ea'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '800 9px system-ui, sans-serif';
+  g.fillText('GNOME WATCH POLICE', W / 2, by + 11);
+  const lines = caught ? fitName(g, name, bw - 14) : { size: 22, rows: ['AT LARGE'] };
+  g.font = `900 ${lines.size}px system-ui, sans-serif`;
+  const mid = by + 37, step = lines.size * 1.02;
+  lines.rows.forEach((r, i) => g.fillText(r, W / 2, mid + (i - (lines.rows.length - 1) / 2) * step));
+  g.font = '700 9px system-ui, sans-serif';
+  g.fillText(caught ? `No. ${String(n + 1).padStart(4, '0')}   NIGHT ${night}` : 'IF SEEN, SHINE A TORCH', W / 2, by + bh - 9);
+  // Its hands, gripping the top of the board.
+  g.fillStyle = caught ? '#f2b48c' : '#2c3037';
+  for (const hx of [-3.6, 3.6]) { g.beginPath(); g.ellipse(W / 2 + hx * u, by + 1, 6, 7, 0, 0, TAU); g.fill(); }
+}
+
+// The biggest font (up to 26 px) that fits the name on one line, or on two for long names.
+function fitName(g, name, width) {
+  const fits = (rows, size) => { g.font = `900 ${size}px system-ui, sans-serif`; return rows.every(r => g.measureText(r).width <= width); };
+  const words = name.replace(',', '').split(' ');
+  const splits = [[name]];
+  for (let i = 1; i < words.length; i++) splits.push([words.slice(0, i).join(' '), words.slice(i).join(' ')]);
+  for (let size = 26; size >= 12; size--) {
+    const ok = splits.filter(rows => (rows.length === 1 || size <= 20) && fits(rows, size));
+    if (ok.length) return { size, rows: ok.sort((a, b) => Math.max(...a.map(r => r.length)) - Math.max(...b.map(r => r.length)))[0] };
+  }
+  return { size: 12, rows: [name] };
+}

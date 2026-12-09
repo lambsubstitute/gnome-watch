@@ -1,6 +1,6 @@
-import { TITLE, MADE_FOR, ENDING, NIGHTS, NAMES, KINDS, DAWN_LINES, MAX_STONES } from './content.js';
+import { TITLE, MADE_FOR, ENDING, NIGHTS, NAMES, DAWN_LINES, MAX_STONES } from './content.js';
 import * as S from './sim.js';
-import { layout, render, toWorld, drawGnome } from './draw.js';
+import { layout, render, toWorld, drawMugshot } from './draw.js';
 
 const $ = id => document.getElementById(id), canvas = $('c'), KEY = 'gnomeWatch.v1';
 let save; try { save = S.cleanSave(JSON.parse(localStorage.getItem(KEY))); } catch { save = S.cleanSave(); }
@@ -200,16 +200,18 @@ function ending() {
 function jail() {
   const cells = NAMES.map((name, n) => {
     const caught = save.jail.includes(name);
-    return `<div class="cell ${caught ? '' : 'no'}"><canvas data-n="${n}" data-c="${caught ? 1 : 0}" width="144" height="180"></canvas>${caught ? name : '?'}</div>`;
+    return `<div class="cell"><canvas data-n="${n}" data-c="${caught ? 1 : 0}" width="320" height="400" role="img"
+      aria-label="${caught ? `Mug shot of ${name}` : 'A gnome still at large'}"></canvas></div>`;
   }).join('');
   show(`<h2>Gnome Jail</h2><p>${save.jail.length} of ${NAMES.length} gnomes locked in the shed.</p>
     <button class="btn alt" id="back">Back</button><div class="jail">${cells}</div>
     <button class="btn alt" id="back2">Back</button>`, { back: title, back2: title });
+  // Each caught gnome gets a police mug shot, holding a board with its name on.
   for (const c of $('screen').querySelectorAll('.cell canvas')) {
-    const n = +c.dataset.n, g = c.getContext('2d'), kind = S.look(n).kind;
-    g.scale(c.width / 72, c.height / 90);
-    if (c.dataset.c === '1') drawGnome(g, 36, 86, 72 / KINDS[kind].size * (kind === 'boss' ? 1.1 : 1), { ...S.look(n), mode: 'pose' });
-    else drawGnome(g, 36, 86, 72, { stone: true, mode: 'pose' });
+    const n = +c.dataset.n, g = c.getContext('2d');
+    g.scale(c.width / 160, c.height / 200);
+    const night = NIGHTS.findIndex((_, i) => S.firstName(i + 1) > n) + 1;
+    drawMugshot(g, { name: NAMES[n], n, night, look: S.look(n), caught: c.dataset.c === '1' });
   }
 }
 
